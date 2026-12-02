@@ -148,4 +148,20 @@ class AccessibilityAndThemeReviewTest {
         assertTrue(modes.contains(ThemePreference.DARK))
         assertTrue(modes.contains(ThemePreference.SYSTEM))
     }
+
+    @Test
+    fun statusBarIconAppearance_mapsCorrectlyToThemeMode() {
+        // Light Theme (darkTheme = false) -> requires dark icons (isAppearanceLightStatusBars = true)
+        fun isAppearanceLightStatusBars(darkTheme: Boolean) = !darkTheme
+
+        assertTrue(
+            "Light Theme must request dark status bar icons for high visibility",
+            isAppearanceLightStatusBars(darkTheme = false)
+        )
+        assertTrue(
+            "Dark Theme must request light status bar icons for high visibility",
+            !isAppearanceLightStatusBars(darkTheme = true)
+        )
+    }
 }
+

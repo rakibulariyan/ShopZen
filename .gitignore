@@ -14,3 +14,10 @@
 .cxx
 local.properties
 .kotlin
+
+# Local signing keys and release builds
+upload-keystore
+*.keystore
+*.jks
+/app/release/
+

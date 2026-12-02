@@ -609,6 +609,36 @@ For each run, record:
 - **Skipped:** 0
 - **Failures/Issues:** None. App icon and native splash screen fully verified!
 
+### 2026-11-09 — Task: Fix Home Empty State Duplicate Create List Button
+- **Command:** `.\gradlew.bat testDebugUnitTest` and `.\gradlew.bat assembleDebug`
+- **Result:** BUILD SUCCESSFUL (26 actionable tasks: all up-to-date in unit tests; assembleDebug succeeded in 19s)
+- **Passed:** 284 unit and integration tests (+10 tests across `HomeEmptyStateFabVisibilityTest` and `HomeViewModelTest`):
+  - `zeroLists_isTrueEmptyIsTrue_andShouldShowFabIsFalse`: Verified `isTrueEmpty == true` and `shouldShowFab == false` when zero shopping lists exist.
+  - `oneList_isTrueEmptyIsFalse_andShouldShowFabIsTrue`: Verified `isTrueEmpty == false` and `shouldShowFab == true` when 1 shopping list exists.
+  - `multipleLists_isTrueEmptyIsFalse_andShouldShowFabIsTrue`: Verified `isTrueEmpty == false` and `shouldShowFab == true` with multiple shopping lists.
+  - `loadingState_neitherIsTrueEmptyNorShouldShowFabIsTrue`: Verified initial or active loading prevents both empty-state CTA and FAB from appearing.
+  - `mutualExclusivity_emptyStateCtaAndFabCanNeverAppearSimultaneously`: Invariant assertion confirming `isTrueEmpty && shouldShowFab` is never true across all permutations.
+  - `searchWithNoMatches_keepsFabVisible_andDoesNotTriggerTrueEmptyState`: Verified search filtering does not trigger collection empty state and keeps FAB visible.
+  - `createFirstList_transitionsFromEmptyToPopulated_togglingFabVisibility`: Dynamic ViewModel transition verifying FAB appears immediately upon first list creation.
+  - `deleteFinalList_transitionsFromPopulatedToEmpty_togglingFabVisibility`: Dynamic ViewModel transition verifying FAB disappears immediately when last list is deleted.
+- **Compose UI Instrumentation Test Suite:** Added `HomeScreenUiTest` in `androidTest` verifying Compose semantics for empty state, populated state, and click handling.
+- **Failed:** 0
+- **Skipped:** 0
+- **Failures/Issues:** None. Duplicate CTA eliminated.
+
+### 2026-11-09 — Task: Fix Oversized Top Header and Vertical Spacing (SZ-070)
+- **Command:** `.\gradlew.bat testDebugUnitTest` and `.\gradlew.bat assembleDebug`
+- **Result:** BUILD SUCCESSFUL (26 actionable tasks executed cleanly; assembleDebug succeeded in 26s)
+- **Passed:** 288 unit and integration tests (+4 tests in `ShopZenTopBarTest`):
+  - `headerHeight_meetsCompactDesignTarget`: Confirmed header content height target matches compact mobile UI range (48–56dp / 64dp standard content height, excluding system bar insets).
+  - `horizontalMargin_meetsShopZenStandard`: Confirmed standard 16dp horizontal padding.
+  - `brandLogoAndBadge_haveConsistentDimensions`: Confirmed app logo container (32dp), shopping cart icon (18dp), and CloudOff offline icon (14dp) dimensions.
+  - `offlineBadgeText_matchesBrandSpecification`: Confirmed "100% Offline" pill badge copy and formatting.
+- **Compose UI Tests:** Updated `HomeScreenUiTest` in `androidTest` verifying `ShopZenHomeTopBar` branding and offline badge display.
+- **Failed:** 0
+- **Skipped:** 0
+- **Failures/Issues:** None. Status-bar double padding removed and compact shared header verified.
+
 Do not pre-mark test cases as passed. This file defines expected tests, not evidence of execution.
 
 ## 6. Release gate

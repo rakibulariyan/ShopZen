@@ -54,6 +54,10 @@ object ShopZenRoutes {
     const val ADD_EDIT_ITEM = "add_edit_item/{listId}?itemId={itemId}"
     const val HISTORICAL_DETAILS = "historical_details/{historyId}"
 
+    const val ABOUT = "about"
+    const val SUPPORT = "support"
+    const val DEBUG_TOOLS = "debug_tools"
+
     fun editList(listId: String): String = "edit_list/$listId"
     fun listDetails(listId: String): String = "list_details/$listId"
     fun marketMode(listId: String): String = "market_mode/$listId"

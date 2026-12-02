@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.barakwebsoft.shopzen.core.di.AppViewModelProvider
 import com.barakwebsoft.shopzen.core.ui.components.SearchNoResultsView
 import com.barakwebsoft.shopzen.core.ui.components.ShopZenSearchBar
+import com.barakwebsoft.shopzen.core.ui.components.ShopZenScreenTopBar
 import com.barakwebsoft.shopzen.feature.history.components.DeleteHistoryDialog
 import com.barakwebsoft.shopzen.feature.history.components.HistoryCard
 
@@ -48,18 +50,10 @@ fun HistoryScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Shopping History",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            ShopZenScreenTopBar(
+                title = "Shopping History"
             )
         }
     ) { innerPadding ->

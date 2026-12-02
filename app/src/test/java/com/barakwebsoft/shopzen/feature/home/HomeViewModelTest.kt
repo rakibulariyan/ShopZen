@@ -50,7 +50,10 @@ class HomeViewModelTest {
 
     @Test
     fun initialState_isLoadingInitially() {
-        assertTrue("Initial state must be loading", viewModel.uiState.value.isLoading)
+        val state = viewModel.uiState.value
+        assertTrue("Initial state must be loading", state.isLoading)
+        assertFalse("Loading state must not show empty state", state.isTrueEmpty)
+        assertFalse("Loading state must not show FAB", state.shouldShowFab)
     }
 
     @Test
@@ -61,6 +64,7 @@ class HomeViewModelTest {
         val state = viewModel.uiState.value
         assertFalse("Loading must be false after emission", state.isLoading)
         assertTrue("isTrueEmpty must be true when no lists exist", state.isTrueEmpty)
+        assertFalse("shouldShowFab must be false in empty state to prevent duplicate CTAs", state.shouldShowFab)
         assertEquals(0, state.totalActiveLists)
         assertEquals(emptyList<ShoppingListDetail>(), state.filteredLists)
     }
@@ -77,9 +81,69 @@ class HomeViewModelTest {
         val state = viewModel.uiState.value
         assertFalse("Loading must be false after emission", state.isLoading)
         assertFalse("isTrueEmpty must be false when lists exist", state.isTrueEmpty)
+        assertTrue("shouldShowFab must be true when lists exist", state.shouldShowFab)
         assertEquals(2, state.totalActiveLists)
         assertEquals(2, state.filteredLists.size)
         assertEquals("Weekly Groceries", state.filteredLists[0].list.name)
+    }
+
+    @Test
+    fun oneListState_showsListCard_andShowsFab() = runTest(testDispatcher) {
+        val lists = listOf(
+            createTestListDetail("list-1", "Weekly Groceries", 5000L, 10, 5)
+        )
+        fakeRepository.emit(lists)
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertFalse(state.isLoading)
+        assertFalse("Empty state must be hidden when 1 list exists", state.isTrueEmpty)
+        assertTrue("FAB must be visible when 1 list exists", state.shouldShowFab)
+        assertEquals(1, state.totalActiveLists)
+    }
+
+    @Test
+    fun createFirstList_transitionsFromEmptyToPopulated_togglingFabVisibility() = runTest(testDispatcher) {
+        // Starts empty: empty CTA active, FAB hidden
+        fakeRepository.emit(emptyList())
+        advanceUntilIdle()
+        assertTrue("Empty state active before list creation", viewModel.uiState.value.isTrueEmpty)
+        assertFalse("FAB hidden before list creation", viewModel.uiState.value.shouldShowFab)
+
+        // First list created & emitted: empty CTA hidden, FAB shown
+        fakeRepository.emit(listOf(createTestListDetail("list-1", "First Grocery List", null, 0, 0)))
+        advanceUntilIdle()
+        assertFalse("Empty state dismissed after first list created", viewModel.uiState.value.isTrueEmpty)
+        assertTrue("FAB shown after first list created", viewModel.uiState.value.shouldShowFab)
+    }
+
+    @Test
+    fun deleteFinalList_transitionsFromPopulatedToEmpty_togglingFabVisibility() = runTest(testDispatcher) {
+        // Starts with 1 list: empty CTA hidden, FAB visible
+        fakeRepository.emit(listOf(createTestListDetail("list-1", "Only List", null, 2, 0)))
+        advanceUntilIdle()
+        assertFalse("Empty state hidden when list exists", viewModel.uiState.value.isTrueEmpty)
+        assertTrue("FAB visible when list exists", viewModel.uiState.value.shouldShowFab)
+
+        // Final list deleted: empty CTA active, FAB hidden
+        fakeRepository.emit(emptyList())
+        advanceUntilIdle()
+        assertTrue("Empty state active after deleting final list", viewModel.uiState.value.isTrueEmpty)
+        assertFalse("FAB hidden after deleting final list", viewModel.uiState.value.shouldShowFab)
+    }
+
+    @Test
+    fun searchNoResults_preservesFab_andHidesTrueEmptyState() = runTest(testDispatcher) {
+        fakeRepository.emit(listOf(createTestListDetail("list-1", "Produce List", null, 1, 0)))
+        advanceUntilIdle()
+
+        viewModel.onSearchQueryChange("NonExistentQuery")
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertTrue("Filtered lists are empty for search", state.filteredLists.isEmpty())
+        assertFalse("isTrueEmpty must NOT be true when lists exist in DB", state.isTrueEmpty)
+        assertTrue("FAB must remain visible during search with no results", state.shouldShowFab)
     }
 
     @Test

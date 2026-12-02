@@ -67,6 +67,8 @@ Do not display a Templates destination that leads to a dead screen. If templates
 
 ## 7. Key interaction requirements
 - Home cards show list name, item count/progress, budget/spend and last-updated information where available.
+- Home screen empty state displays the empty illustration, informative copy, and a single "Create Shopping List" CTA. The floating "New List" ExtendedFloatingActionButton is conditionally hidden during the empty state (`shouldShowFab == false`) and displayed only when shopping lists exist (`!isLoading && lists.isNotEmpty()`), eliminating duplicate CTAs.
+- Top header and status bar insets: The root `ShopZenApp` Scaffold configures `contentWindowInsets = WindowInsets(0, 0, 0, 0)` and consumes inner padding on `NavHost` via `consumeWindowInsets(innerPadding)`, preventing double status-bar padding. Individual screens utilize shared `ShopZenHomeTopBar` and `ShopZenScreenTopBar` components with `TopAppBarDefaults.windowInsets` (which handles status bar insets directly at the window top) and `containerColor = MaterialTheme.colorScheme.background`. This ensures a compact header layout (48–56dp / 64dp standard content height), 16dp horizontal margins, seamless edge-to-edge status bar blending, and no oversized or disconnected surface containers in Light or Dark theme.
 - Market Mode uses large checkboxes/actions and clear purchased/pending counts.
 - Provide undo after purchase toggles.
 - Budget warnings are non-blocking.
@@ -95,7 +97,7 @@ Ad placements must not obscure controls, disrupt shopping or cause accidental ta
 - **Dynamic type scaling:** All Material 3 typography tokens use scalable `sp` units for `fontSize` and `lineHeight` to support system-wide font scaling without overlapping.
 - **Color independence:** Purchase state is communicated via both strikethrough typography and explicit checkmark iconography; budget warnings include explicit textual overspend amounts, not just color indicators.
 - **Small-screen responsiveness:** Compact displays down to 320 dp width are supported; list surfaces use `LazyColumn` with stable item IDs, and forms/dialogs use `verticalScroll(rememberScrollState())` to prevent content clipping or keyboard obstruction.
-- **Theme support:** System default, forced Light, and forced Dark modes are supported via DataStore preferences.
+- **Theme support:** System default, forced Light, and forced Dark modes are supported via DataStore preferences. The root `ShopZenTheme` configures `WindowCompat.getInsetsController(window, view)` inside a `SideEffect` block so status bar icons are dark in Light Theme (`isAppearanceLightStatusBars = true`) and light in Dark Theme (`isAppearanceLightStatusBars = false`), updating dynamically both on startup and immediately when the user toggles theme preferences in Settings.
 
 ## 10. Brand Identity, App Icon & Splash Screen
 

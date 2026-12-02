@@ -36,6 +36,13 @@ class ShopZenRoutesTest {
     }
 
     @Test
+    fun testAboutSupportAndDebugRoutes() {
+        assertEquals("about", ShopZenRoutes.ABOUT)
+        assertEquals("support", ShopZenRoutes.SUPPORT)
+        assertEquals("debug_tools", ShopZenRoutes.DEBUG_TOOLS)
+    }
+
+    @Test
     fun testTopLevelDestinationsExcludesTemplates() {
         val destinations = TopLevelDestination.values().map { it.route }
         assertEquals(listOf("home", "history", "settings"), destinations)

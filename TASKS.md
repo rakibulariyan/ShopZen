@@ -64,6 +64,10 @@
 - [x] SZ-066 Complete production checklist and release handover.
 - [x] SZ-067 Design and implement ShopZen app icon & splash screen (Adaptive icon, monochrome dynamic theme, legacy mipmaps, Play Store 512px icon, Android 12+ SplashScreen API).
 - [x] SZ-068 Build ShopZen official static website (shopzen.barakwebsoft.com) with HTML5, CSS3, vanilla JS, SEO metadata, interactive app preview mockups, Hostinger .htaccess, and audited Google Play HTML Privacy Policy.
+- [x] SZ-069 Fix Home Screen empty-state duplicate Create List CTA (conditionally render FAB only when lists are loaded and non-empty; preserve single CTA in empty state).
+- [x] SZ-070 Fix oversized top header and vertical spacing (eliminate duplicated status bar insets across Scaffold/NavHost, implement shared ShopZenHomeTopBar/ShopZenScreenTopBar, harmonize background container colors).
+- [x] SZ-071 Fix Android status bar icon visibility in Light Theme (dynamically update status bar icon appearance in ShopZenTheme via WindowInsetsControllerCompat on startup and settings theme toggles).
+- [x] SZ-072 Implement About screen, Support screen, Header Debug Symbol (restricted to BuildConfig.DEBUG), and Settings "Made in India 🇮🇳 By Barak WebSoft" branding footer.
 
 ## Deferred / not MVP
 - [ ] Future: widgets, voice item entry, templates, sharing/export enhancements.
@@ -72,6 +76,6 @@
 - [ ] Explicitly avoid initially: AI assistant, grocery delivery marketplace, live retailer price comparison, retailer integrations and currency conversion.
 
 ## Current task
-- **Current:** Completed ShopZen Official Static Website (`SZ-068`).
+- **Current:** Completed About, Support, Header Debug Symbol, and Settings Branding (`SZ-072`).
 - **Next:** `SZ-064` when user provides release signing keystore / credentials for production AAB generation.
-- **Blockers:** None. All 274 unit/integration tests passing. Static website fully tested with automated route and semantic verifications.
+- **Blockers:** None. All 294 unit/integration tests passing. Debug build (`assembleDebug`) verified.

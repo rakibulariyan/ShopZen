@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,9 +19,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ColorLens
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.HourglassTop
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Payments
@@ -42,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import com.barakwebsoft.shopzen.core.ui.components.ShopZenScreenTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -63,6 +67,8 @@ import com.barakwebsoft.shopzen.feature.settings.components.ThemeSelectionDialog
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    onAboutClick: () -> Unit = {},
+    onSupportClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
@@ -72,18 +78,10 @@ fun SettingsScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Settings",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            ShopZenScreenTopBar(
+                title = "Settings"
             )
         }
     ) { innerPadding ->
@@ -105,7 +103,7 @@ fun SettingsScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 // Section 1: Regional & Currency
@@ -186,9 +184,9 @@ fun SettingsScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                // Section 4: About
+                // Section 4: About & Support
                 Text(
-                    text = "About",
+                    text = "About & Support",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -196,11 +194,24 @@ fun SettingsScreen(
 
                 SettingClickableCard(
                     icon = Icons.Outlined.Info,
-                    title = "ShopZen",
+                    title = "About ShopZen",
                     subtitle = "Version 1.0 (Build 1)",
-                    caption = "Offline-first grocery budget planner • Botanical Design System",
-                    onClick = {}
+                    caption = "Developer information, website & privacy terms",
+                    onClick = onAboutClick
                 )
+
+                SettingClickableCard(
+                    icon = Icons.AutoMirrored.Outlined.HelpOutline,
+                    title = "Support & Help",
+                    subtitle = "FAQs, contact & bug reporting",
+                    caption = "Get assistance, report issues or send feature requests",
+                    onClick = onSupportClick
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Section 5: Bottom Branding Footer
+                SettingsBrandingFooter()
             }
         }
     }
@@ -505,3 +516,29 @@ private fun PremiumSubscriptionCard(
         }
     }
 }
+
+@Composable
+private fun SettingsBrandingFooter(
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp, bottom = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(
+            text = "Made in India 🇮🇳",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = "By Barak WebSoft",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.outline
+        )
+    }
+}
+

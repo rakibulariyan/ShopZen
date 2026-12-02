@@ -1,5 +1,7 @@
 package com.barakwebsoft.shopzen.core.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -18,6 +20,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.barakwebsoft.shopzen.feature.about.AboutScreen
+import com.barakwebsoft.shopzen.feature.debug.DebugToolsScreen
 import com.barakwebsoft.shopzen.feature.history.HistoryScreen
 import com.barakwebsoft.shopzen.feature.history.details.HistoricalDetailsScreen
 import com.barakwebsoft.shopzen.feature.home.HomeScreen
@@ -26,6 +30,7 @@ import com.barakwebsoft.shopzen.feature.lists.AddEditListScreen
 import com.barakwebsoft.shopzen.feature.lists.details.ListDetailsScreen
 import com.barakwebsoft.shopzen.feature.market.MarketModeScreen
 import com.barakwebsoft.shopzen.feature.settings.SettingsScreen
+import com.barakwebsoft.shopzen.feature.support.SupportScreen
 
 @Composable
 fun ShopZenApp(
@@ -39,6 +44,7 @@ fun ShopZenApp(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (isTopLevelDestination) {
                 ShopZenBottomBar(
@@ -59,7 +65,9 @@ fun ShopZenApp(
         NavHost(
             navController = navController,
             startDestination = ShopZenRoutes.HOME,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         ) {
             composable(ShopZenRoutes.HOME) {
                 HomeScreen(
@@ -71,6 +79,9 @@ fun ShopZenApp(
                     },
                     onListClick = { listId ->
                         navController.navigate(ShopZenRoutes.listDetails(listId))
+                    },
+                    onDebugClick = {
+                        navController.navigate(ShopZenRoutes.DEBUG_TOOLS)
                     }
                 )
             }
@@ -166,7 +177,30 @@ fun ShopZenApp(
                 )
             }
             composable(ShopZenRoutes.SETTINGS) {
-                SettingsScreen()
+                SettingsScreen(
+                    onAboutClick = {
+                        navController.navigate(ShopZenRoutes.ABOUT)
+                    },
+                    onSupportClick = {
+                        navController.navigate(ShopZenRoutes.SUPPORT)
+                    }
+                )
+            }
+            composable(ShopZenRoutes.ABOUT) {
+                AboutScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onSupportClick = { navController.navigate(ShopZenRoutes.SUPPORT) }
+                )
+            }
+            composable(ShopZenRoutes.SUPPORT) {
+                SupportScreen(
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            }
+            composable(ShopZenRoutes.DEBUG_TOOLS) {
+                DebugToolsScreen(
+                    onNavigateBack = { navController.popBackStack() }
+                )
             }
         }
     }

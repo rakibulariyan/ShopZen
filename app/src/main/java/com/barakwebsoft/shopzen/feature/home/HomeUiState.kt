@@ -22,5 +22,13 @@ data class HomeUiState(
      */
     val totalActiveLists: Int
         get() = lists.size
+
+    /**
+     * Whether the floating "New List" action button should be rendered.
+     * True only when lists are loaded and at least one shopping list exists.
+     * In the true empty state, the empty-state CTA is rendered instead, avoiding duplicate buttons.
+     */
+    val shouldShowFab: Boolean
+        get() = !isLoading && lists.isNotEmpty()
 }
 
