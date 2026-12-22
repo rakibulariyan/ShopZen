@@ -1,7 +1,6 @@
 package com.barakwebsoft.shopzen.core.policy
 
 import com.barakwebsoft.shopzen.core.navigation.ShopZenRoutes
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -9,8 +8,8 @@ import org.junit.Test
 
 /**
  * Unit tests for [ProtectedScreenPolicy] asserting strict enforcement of zero-ads policy
- * on Market Mode, Add/Edit Item, Budget screens, and Purchase surfaces per ADR-009,
- * PRD Section 7 & 8, and DESIGN.md Section 8.
+ * on Market Mode, Settings, About, Support, Debug Tools, Budget screens, and Purchase surfaces
+ * per AdMob policy guidelines and PRD Section 5 & 6.
  */
 class ProtectedScreenPolicyTest {
 
@@ -37,27 +36,20 @@ class ProtectedScreenPolicyTest {
     }
 
     @Test
-    fun addEditItemRoutes_areProtectedAndForbidAds() {
-        val patternRoute = ShopZenRoutes.ADD_EDIT_ITEM
-        val newItemRoute = ShopZenRoutes.addEditItem("list-abc")
-        val editItemRoute = ShopZenRoutes.addEditItem("list-abc", "item-xyz")
+    fun settingsAboutSupportAndDebugRoutes_areProtectedAndForbidAds() {
+        val protectedRoutes = listOf(
+            ShopZenRoutes.SETTINGS,
+            ShopZenRoutes.ABOUT,
+            ShopZenRoutes.SUPPORT,
+            ShopZenRoutes.DEBUG_TOOLS
+        )
 
-        assertTrue("Add/Edit Item pattern route must be protected", ProtectedScreenPolicy.isProtectedDestination(patternRoute))
-        assertTrue("New item route must be protected", ProtectedScreenPolicy.isProtectedDestination(newItemRoute))
-        assertTrue("Edit item route with query params must be protected", ProtectedScreenPolicy.isProtectedDestination(editItemRoute))
-
-        assertFalse("Ads must not be allowed on Add/Edit pattern", ProtectedScreenPolicy.canShowAd(patternRoute))
-        assertFalse("Ads must not be allowed on new item route", ProtectedScreenPolicy.canShowAd(newItemRoute))
-        assertFalse("Ads must not be allowed on edit item route", ProtectedScreenPolicy.canShowAd(editItemRoute))
-
-        assertThrows(ProtectedScreenAdException::class.java) {
-            ProtectedScreenPolicy.assertNoAdsAllowed(patternRoute)
-        }
-        assertThrows(ProtectedScreenAdException::class.java) {
-            ProtectedScreenPolicy.assertNoAdsAllowed(newItemRoute)
-        }
-        assertThrows(ProtectedScreenAdException::class.java) {
-            ProtectedScreenPolicy.assertNoAdsAllowed(editItemRoute)
+        for (route in protectedRoutes) {
+            assertTrue("Route '$route' must be protected", ProtectedScreenPolicy.isProtectedDestination(route))
+            assertFalse("Ads must not be allowed on route '$route'", ProtectedScreenPolicy.canShowAd(route))
+            assertThrows("Route '$route' must throw violation exception", ProtectedScreenAdException::class.java) {
+                ProtectedScreenPolicy.assertNoAdsAllowed(route)
+            }
         }
     }
 
@@ -103,8 +95,10 @@ class ProtectedScreenPolicyTest {
     fun semanticScreenNames_matchProtectionRules() {
         assertTrue(ProtectedScreenPolicy.isProtectedScreen("MARKET_MODE"))
         assertTrue(ProtectedScreenPolicy.isProtectedScreen("market_mode"))
-        assertTrue(ProtectedScreenPolicy.isProtectedScreen("ADD_EDIT_ITEM"))
-        assertTrue(ProtectedScreenPolicy.isProtectedScreen("add_edit_item"))
+        assertTrue(ProtectedScreenPolicy.isProtectedScreen("SETTINGS"))
+        assertTrue(ProtectedScreenPolicy.isProtectedScreen("ABOUT"))
+        assertTrue(ProtectedScreenPolicy.isProtectedScreen("SUPPORT"))
+        assertTrue(ProtectedScreenPolicy.isProtectedScreen("DEBUG_TOOLS"))
         assertTrue(ProtectedScreenPolicy.isProtectedScreen("BUDGET"))
         assertTrue(ProtectedScreenPolicy.isProtectedScreen("FINANCIAL_METRICS"))
         assertTrue(ProtectedScreenPolicy.isProtectedScreen("PURCHASE"))
@@ -113,7 +107,6 @@ class ProtectedScreenPolicyTest {
 
         assertFalse(ProtectedScreenPolicy.isProtectedScreen("HOME"))
         assertFalse(ProtectedScreenPolicy.isProtectedScreen("HISTORY"))
-        assertFalse(ProtectedScreenPolicy.isProtectedScreen("SETTINGS"))
         assertFalse(ProtectedScreenPolicy.isProtectedScreen("LIST_DETAILS"))
         assertFalse(ProtectedScreenPolicy.isProtectedScreen(null))
         assertFalse(ProtectedScreenPolicy.isProtectedScreen(""))
@@ -124,9 +117,12 @@ class ProtectedScreenPolicyTest {
         val nonProtectedRoutes = listOf(
             ShopZenRoutes.HOME,
             ShopZenRoutes.HISTORY,
-            ShopZenRoutes.SETTINGS,
             ShopZenRoutes.LIST_DETAILS,
-            ShopZenRoutes.listDetails("list-123")
+            ShopZenRoutes.listDetails("list-123"),
+            ShopZenRoutes.CREATE_LIST,
+            ShopZenRoutes.editList("list-123"),
+            ShopZenRoutes.ADD_EDIT_ITEM,
+            ShopZenRoutes.addEditItem("list-123", "item-456")
         )
 
         for (route in nonProtectedRoutes) {
@@ -153,8 +149,6 @@ class ProtectedScreenPolicyTest {
     fun routeNormalization_handlesSlashesAndFormatting() {
         assertTrue(ProtectedScreenPolicy.isProtectedDestination("  market_mode/list-123/  "))
         assertTrue(ProtectedScreenPolicy.isProtectedDestination("/MARKET_MODE/list-123"))
-        assertTrue(ProtectedScreenPolicy.isProtectedDestination("Add_Edit_Item/list-123?itemId=abc&other=123"))
         assertFalse(ProtectedScreenPolicy.canShowAd("/market_mode/123/"))
     }
 }
-

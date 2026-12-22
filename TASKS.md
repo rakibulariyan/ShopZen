@@ -68,6 +68,8 @@
 - [x] SZ-070 Fix oversized top header and vertical spacing (eliminate duplicated status bar insets across Scaffold/NavHost, implement shared ShopZenHomeTopBar/ShopZenScreenTopBar, harmonize background container colors).
 - [x] SZ-071 Fix Android status bar icon visibility in Light Theme (dynamically update status bar icon appearance in ShopZenTheme via WindowInsetsControllerCompat on startup and settings theme toggles).
 - [x] SZ-072 Implement About screen, Support screen, Header Debug Symbol (restricted to BuildConfig.DEBUG), and Settings "Made in India 🇮🇳 By Barak WebSoft" branding footer.
+- [x] SZ-073 Global AdMob Banner Optimization & Keyboard-Aware Placement (Fixed home list ad disappearance, created centralized AdVisibilityPolicy, Anchored Adaptive Banner, AdAwareScaffold, KeyboardVisibilityObserver, expanded eligible placements to Home, List Details, New/Edit List, Add/Edit Item, History, Historical Details, and suppressed ads on protected screens/open keyboard).
+- [x] SZ-074 Master Android Production Release, R8 Shrinking, Security & Google Play Compliance Audit (Enabled R8 code and resource shrinking, configured ProGuard rules, audited manifest permissions & Data Safety rules, verified 16 KB page size compatibility, executed lintRelease, 299 unit tests, assembleRelease, and bundleRelease).
 
 ## Deferred / not MVP
 - [ ] Future: widgets, voice item entry, templates, sharing/export enhancements.
@@ -76,6 +78,6 @@
 - [ ] Explicitly avoid initially: AI assistant, grocery delivery marketplace, live retailer price comparison, retailer integrations and currency conversion.
 
 ## Current task
-- **Current:** Completed About, Support, Header Debug Symbol, and Settings Branding (`SZ-072`).
-- **Next:** `SZ-064` when user provides release signing keystore / credentials for production AAB generation.
-- **Blockers:** None. All 294 unit/integration tests passing. Debug build (`assembleDebug`) verified.
+- **Current:** Completed Master Android Production Release Audit (`SZ-074`).
+- **Next:** Upload generated AAB (`app/build/outputs/bundle/release/app-release.aab`) to Google Play Console Internal / Closed Testing track.
+- **Blockers:** None. All 299 unit/integration tests passing. Release builds (`assembleRelease`, `bundleRelease`, `lintRelease`) verified.

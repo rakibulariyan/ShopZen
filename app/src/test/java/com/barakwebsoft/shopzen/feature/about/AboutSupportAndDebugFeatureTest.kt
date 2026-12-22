@@ -3,7 +3,6 @@ package com.barakwebsoft.shopzen.feature.about
 import com.barakwebsoft.shopzen.core.navigation.ShopZenRoutes
 import com.barakwebsoft.shopzen.core.policy.ProtectedScreenPolicy
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -20,11 +19,11 @@ class AboutSupportAndDebugFeatureTest {
     }
 
     @Test
-    fun aboutAndSupport_routesAreNotProtectedFromAds() {
-        // About, Support, and Debug screens are general UI surfaces where policy allows ads
-        assertFalse(ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.ABOUT))
-        assertFalse(ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.SUPPORT))
-        assertFalse(ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.DEBUG_TOOLS))
+    fun aboutSupportAndDebug_routesAreProtectedFromAdsPerAdMobPolicy() {
+        // Per AdMob guidelines and Section 5 prompt: About, Support, Debug, and Settings screens forbid ads
+        assertTrue("About route must be protected from ads", ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.ABOUT))
+        assertTrue("Support route must be protected from ads", ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.SUPPORT))
+        assertTrue("Debug Tools route must be protected from ads", ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.DEBUG_TOOLS))
     }
 
     @Test

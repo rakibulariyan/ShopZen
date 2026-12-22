@@ -152,8 +152,12 @@ Implement only when needed:
 ## 10. Backend and network
 No backend is required for MVP. Do not add a server, remote database, mandatory authentication or cloud sync without explicit product approval.
 
-## 11. Monetization integration
-Ads and billing are isolated behind small interfaces/services where this improves testability. Follow current official SDK guidance. Do not let ad SDK initialization block core offline functionality. Never place ads on protected screens. Billing entitlement must reflect Play purchase state and restoration behavior.
+## 11. Monetization integration & Ad Placement Architecture
+- **Centralized Policy (`AdVisibilityPolicy`):** Enforces route eligibility across eligible content screens (`home`, `list_details`, `create_list`, `edit_list`, `add_edit_item`, `history`, `historical_details`) and zero-ad protection on protected screens (`market_mode`, `settings`, `about`, `support`, `debug_tools`, `budget`, `purchase`/`billing`).
+- **Anchored Adaptive Banner (`AdMobBannerView` / `AdaptiveBannerAd`):** Calculates dynamic anchored adaptive banner sizes using `AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, widthDp)`. Reserves layout height, collapses on load failures/offline, and reuses `AdView` across recompositions and keyboard toggles to prevent duplicate ad requests.
+- **Architectural Container (`SafeAdPlacementContainer`):** Wraps ad views with policy checks (`AdVisibilityPolicy`), UMP consent status (`canRequestAds`), Play Billing entitlement (`isAdsRemoved`), and keyboard safety rules with non-clickable separation padding.
+- **Keyboard-Aware Placement (`KeyboardVisibilityObserver`):** Uses `WindowInsets.ime` to detect soft keyboard state. Automatically hides banner containers on form input screens when keyboard opens to prevent accidental clicks and preserve field focus, restoring banner on keyboard close without re-requesting ads.
+- **Layout Host (`ShopZenApp` / `AdAwareScaffold`):** Places anchored banner in a dedicated, non-scrollable bottom container outside `LazyColumn` lists, maintaining vertical layout order (Header -> Content -> FAB -> Banner -> Bottom Navigation Bar -> System Insets).
 
 ## 12. App Launch & Splash Screen Lifecycle
 - **Official Splash Library:** Uses `androidx.core:core-splashscreen` (`androidx-core-splashscreen:1.0.1`).

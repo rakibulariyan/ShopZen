@@ -438,20 +438,6 @@ fun HomeListsOverview(
                     onDuplicateClick = { onDuplicateListClick(listDetail) }
                 )
             }
-
-            // Approved ad placement on Home overview (PRD Section 5 & SZ-052)
-            item(key = "home_approved_ad_banner") {
-                SafeAdPlacementContainer(
-                    currentRoute = ShopZenRoutes.HOME,
-                    isAdsRemoved = isAdsRemoved,
-                    canRequestAds = canRequestAds,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp)
-                ) {
-                    AdMobBannerView()
-                }
-            }
         }
     }
 }

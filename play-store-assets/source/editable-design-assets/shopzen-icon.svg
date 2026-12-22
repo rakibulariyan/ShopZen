@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16845B"/>
+      <stop offset="100%" stop-color="#105C43"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed Play Store square (no baked rounded corners) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGrad)"/>
+  <!-- Basket Handle -->
+  <path d="M174,212 C174,151 210,115 256,115 C302,115 338,151 338,212"
+        fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Basket Rim -->
+  <path d="M138,218 L374,218"
+        fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  <!-- Basket Body -->
+  <path d="M156,242 L187,366 C190,379 201,388 214,388 L298,388 C311,388 322,379 325,366 L356,242"
+        fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Checkmark (ShopZen Accent Lime Green) -->
+  <path d="M198,304 L238,344 L318,254"
+        fill="none" stroke="#B8E986" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

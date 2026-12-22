@@ -1,18 +1,24 @@
 package com.barakwebsoft.shopzen.core.ui.components
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.barakwebsoft.shopzen.core.policy.ProtectedScreenPolicy
+import androidx.compose.ui.unit.dp
+import com.barakwebsoft.shopzen.core.monetization.AdVisibilityPolicy
 
 /**
- * Architectural container that guarantees ads are never rendered on protected screens.
+ * Architectural container that guarantees ads are rendered only on eligible, non-protected surfaces
+ * and under valid consent, entitlement, and keyboard-safe runtime conditions.
  *
- * Mandated by PRD Sections 5 & 6, DESIGN Section 8, and ADR-009 / ADR-015:
- * Protected screens (Market Mode, Add/Edit Item, Budget screen, Purchase screen) must never contain ads.
- *
- * If [currentRoute] is a protected destination, or if [isAdsRemoved] is true, or if [canRequestAds] is false,
- * this composable emits nothing and prevents child ad views from mounting.
+ * Requirements & Policy:
+ * 1. Checks [AdVisibilityPolicy.canShowBanner] against current destination route.
+ * 2. Suppresses ad rendering completely if user holds active Remove Ads entitlement ([isAdsRemoved] == true).
+ * 3. Suppresses ad rendering if UMP consent is missing ([canRequestAds] == false).
+ * 4. Suppresses ad rendering on form screens when the IME keyboard is open ([isKeyboardVisible] == true).
+ * 5. Formats ad container with non-clickable separation padding.
  */
 @Composable
 fun SafeAdPlacementContainer(
@@ -20,25 +26,26 @@ fun SafeAdPlacementContainer(
     modifier: Modifier = Modifier,
     isAdsRemoved: Boolean = false,
     canRequestAds: Boolean = true,
-    adContent: @Composable () -> Unit
+    isKeyboardVisible: Boolean = rememberIsKeyboardVisible(),
+    adContent: @Composable () -> Unit = { AdMobBannerView() }
 ) {
-    if (isAdsRemoved) {
-        // User purchased Remove Ads: suppress all ads
+    val canShow = AdVisibilityPolicy.canShowBanner(
+        route = currentRoute,
+        isAdsRemoved = isAdsRemoved,
+        canRequestAds = canRequestAds,
+        isKeyboardVisible = isKeyboardVisible
+    )
+
+    if (!canShow) {
         return
     }
 
-    if (!canRequestAds) {
-        // Consent not granted or unavailable: suppress ads
-        return
-    }
-
-    if (!ProtectedScreenPolicy.canShowAd(currentRoute)) {
-        // Enforce zero-ads policy: do not emit child content on protected screens or undefined routes
-        return
-    }
-
-    Box(modifier = modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        contentAlignment = Alignment.Center
+    ) {
         adContent()
     }
 }
-

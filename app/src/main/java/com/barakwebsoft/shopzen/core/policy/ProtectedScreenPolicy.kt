@@ -30,13 +30,16 @@ object ProtectedScreenPolicy {
      */
     val PROTECTED_ROUTE_PREFIXES: Set<String> = setOf(
         "market_mode",
-        "add_edit_item",
         "budget",
         "budget_metrics",
         "purchase",
         "billing",
         "remove_ads",
-        "subscription"
+        "subscription",
+        "settings",
+        "about",
+        "support",
+        "debug_tools"
     )
 
     /**
@@ -44,18 +47,21 @@ object ProtectedScreenPolicy {
      */
     val PROTECTED_SCREEN_NAMES: Set<String> = setOf(
         "MARKET_MODE",
-        "ADD_EDIT_ITEM",
         "BUDGET",
         "FINANCIAL_METRICS",
         "PURCHASE",
         "BILLING",
-        "REMOVE_ADS"
+        "REMOVE_ADS",
+        "SETTINGS",
+        "ABOUT",
+        "SUPPORT",
+        "DEBUG_TOOLS"
     )
 
     /**
      * Checks if a destination route or path is protected from ads.
      *
-     * @param route The navigation route string (e.g., "market_mode/123", "add_edit_item/123?itemId=456", or pattern "market_mode/{listId}")
+     * @param route The navigation route string (e.g., "market_mode/123", "settings", or pattern "market_mode/{listId}")
      * @return true if the route matches a protected screen, false otherwise.
      */
     fun isProtectedDestination(route: String?): Boolean {
@@ -68,9 +74,7 @@ object ProtectedScreenPolicy {
         val baseRoute = cleanRoute.substringBefore('/')
 
         // Direct pattern checks against route constants
-        if (cleanRoute.equals(ShopZenRoutes.MARKET_MODE, ignoreCase = true) ||
-            cleanRoute.equals(ShopZenRoutes.ADD_EDIT_ITEM, ignoreCase = true)
-        ) {
+        if (cleanRoute.equals(ShopZenRoutes.MARKET_MODE, ignoreCase = true)) {
             return true
         }
 

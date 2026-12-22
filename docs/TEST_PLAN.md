@@ -639,6 +639,23 @@ For each run, record:
 - **Skipped:** 0
 - **Failures/Issues:** None. Status-bar double padding removed and compact shared header verified.
 
+### 2026-11-09 — Task: Global AdMob Banner Optimization & Keyboard-Aware Placement (SZ-073)
+- **Command:** `.\gradlew.bat testDebugUnitTest`, `.\gradlew.bat assembleDebug`, and `.\gradlew.bat lint`
+- **Result:** BUILD SUCCESSFUL (299 unit tests passed; assembleDebug and lint succeeded in 24s)
+- **Passed:** 299 unit and integration tests (+11 new/updated unit tests in `AdVisibilityPolicyTest`, `ProtectedScreenPolicyTest`, `SafeAdPlacementContainerTest`, `AboutSupportAndDebugFeatureTest`, `AdPlacementGateRegressionTest`):
+  - `isRouteEligible_returnsTrue_forApprovedScreens`: Verified eligibility for `home`, `list_details`, `create_list`, `edit_list`, `add_edit_item`, `history`, `historical_details`.
+  - `isRouteEligible_returnsFalse_forProtectedAndNonContentScreens`: Verified ineligibility for `market_mode`, `settings`, `about`, `support`, `debug_tools`, `purchase`, `billing`, `subscription`, `budget`, null/blank.
+  - `isKeyboardPolicySuppressed_suppressesFormScreensOnlyWhenKeyboardOpen`: Verified form input screens (`create_list`, `edit_list`, `add_edit_item`) hide banner when soft keyboard opens (`WindowInsets.ime`), keeping fields and submit buttons fully accessible.
+  - `canShowBanner_evaluatesAllConditionsCorrectly`: Master policy verification combining route eligibility, entitlement (`isAdsRemoved`), consent (`canRequestAds`), and IME keyboard state.
+  - `marketModeRoutes_areProtectedAndForbidAds`: Market mode pattern and instantiated routes strictly prohibit ads.
+  - `settingsAboutSupportAndDebugRoutes_areProtectedAndForbidAds`: Settings, About, Support, and Debug Tools routes strictly prohibit ads.
+  - `eligibleScreens_permitAdPlacementWhenKeyboardClosed`: Verified banner emission on eligible screens when keyboard is closed.
+  - `entitlementActive_whenRemoveAdsPurchased_neverRendersAd`: Verified active Remove Ads subscription disables ad container across all screens.
+  - `consentNotGranted_whenCanRequestAdsIsFalse_neverRendersAd`: Verified missing UMP consent suppresses ad rendering across all screens.
+- **Failed:** 0
+- **Skipped:** 0
+- **Failures/Issues:** None. Home list banner fixed; non-scrollable anchored adaptive banner architecture deployed.
+
 Do not pre-mark test cases as passed. This file defines expected tests, not evidence of execution.
 
 ## 6. Release gate

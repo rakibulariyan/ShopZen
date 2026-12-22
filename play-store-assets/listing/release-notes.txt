@@ -1,0 +1,10 @@
+Welcome to ShopZen v1.0 — Smart Shopping List & Grocery Budget Planner!
+
+What's in this release:
+- Create, search, edit, and duplicate shopping lists
+- Organize items with categories, quantities, units, and prices
+- Market Mode with large touch targets and undo for one-handed shopping
+- Budget targets with estimated vs. actual spend tracking
+- Offline-first local storage with no account required
+- Per-list ISO 4217 currency selection and Light/Dark themes
+- Optional Remove Ads subscription

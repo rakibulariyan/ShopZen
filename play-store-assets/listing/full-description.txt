@@ -1,0 +1,60 @@
+ShopZen is a clean, offline-first shopping list and grocery budget planner designed to help you organize every trip, check off items comfortably in-store, and stay on top of your spending.
+
+Whether you are planning a weekly grocery run, stocking household essentials, or managing a monthly shopping budget, ShopZen keeps everything organized in one fast, distraction-free app.
+
+Key Features
+
+Organized Shopping Lists
+- Create and manage multiple shopping lists for groceries, home supplies, and everyday errands.
+- Search lists quickly and edit or duplicate existing lists in seconds.
+- Reset a duplicated list cleanly when starting a repeat shopping trip.
+
+Categories, Quantities & Units
+- Sort items using built-in categories: Vegetables, Fruits, Dairy, Bakery, Groceries, Meat & Fish, Cleaning, Personal Care, and Others.
+- Add custom categories to match the way you shop.
+- Record quantities, units, estimated prices, and item notes for clearer planning.
+
+Budget & Actual Spending Tracking
+- Set a budget target for each shopping list.
+- Monitor estimated totals alongside actual spending as you shop.
+- Update actual prices directly in the aisle when prices change.
+- Uses exact integer minor-unit arithmetic (no floating-point rounding errors) for accurate totals across currencies.
+- Non-blocking budget warnings let you know when spending exceeds your target without interrupting your trip.
+
+Market Mode for In-Store Shopping
+- Switch to Market Mode for a focused, one-handed shopping checklist.
+- Large touch targets make checking off items simple while carrying a basket or pushing a cart.
+- Optional tactile haptic feedback confirms every checked item.
+- Quick undo helps reverse accidental taps.
+- View purchased and remaining progress clearly at a glance.
+
+Permanent Shopping History
+- Archive completed shopping trips as immutable historical records.
+- Review past dates, totals, and item breakdowns anytime to understand your spending habits.
+
+Offline-First Core Experience
+- Your core shopping lists, items, budgets, categories, and shopping history are stored locally on your device using Room / SQLite.
+- No account registration or login is required to use ShopZen.
+- Create, edit, and check off lists even without an internet connection.
+
+Multi-Currency Support (Per List)
+- Choose an ISO 4217 currency code for each shopping list, including USD, EUR, GBP, INR, JPY, CAD, AUD, and more.
+- Ideal for travelers and households budgeting in different currencies. (Currency conversion is not included in this version.)
+
+Personalization & Accessibility
+- Switch between System Default, Light, and Dark themes.
+- Toggle tactile haptics in Settings to match your preference.
+- Built with clean Material 3 design, high-contrast typography, scalable text, and accessible 48 dp touch targets.
+
+Optional Premium & Thoughtful Ads
+- Core shopping and budgeting features are available without a subscription.
+- ShopZen includes Google Mobile Ads banner placements only on non-shopping screens (Home and History). Ads are never shown in Market Mode, Add/Edit Item, Budget, Settings, Support, About, or Purchase screens.
+- An optional yearly Remove Ads subscription is available through Google Play Billing for a completely ad-free experience.
+
+Privacy & Connectivity Note
+- Your shopping lists, notes, prices, and history stay on your device and are not sent to Barak WebSoft servers.
+- Internet connectivity is only used for optional third-party services such as advertisements (Google Mobile Ads / UMP consent), Google Play Billing subscriptions, and opening external website, privacy, or support links.
+
+Developed by Barak WebSoft
+Website: https://shopzen.barakwebsoft.com
+Made in India — By Barak WebSoft.

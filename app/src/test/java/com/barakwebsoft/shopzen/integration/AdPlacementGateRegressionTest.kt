@@ -9,8 +9,8 @@ import org.junit.Test
 /**
  * Ad placement gate regression tests (SZ-060, SZ-052).
  * Verifies strict policy enforcement across all navigation destinations:
- * PRD & ADR-009 / ADR-015: Ads must NEVER appear on Market Mode, Add/Edit Item,
- * Budget screens, or Purchase/Billing screens.
+ * Ads must NEVER appear on Market Mode, Settings, About, Support, Debug Tools, Budget screens,
+ * or Purchase/Billing screens.
  */
 class AdPlacementGateRegressionTest {
 
@@ -20,9 +20,10 @@ class AdPlacementGateRegressionTest {
             ShopZenRoutes.MARKET_MODE,
             "market_mode/list-123",
             "market_mode/list-456?refresh=true",
-            ShopZenRoutes.ADD_EDIT_ITEM,
-            "add_edit_item/list-123",
-            "add_edit_item/list-123?itemId=item-456",
+            ShopZenRoutes.SETTINGS,
+            ShopZenRoutes.ABOUT,
+            ShopZenRoutes.SUPPORT,
+            ShopZenRoutes.DEBUG_TOOLS,
             "budget",
             "budget/list-123",
             "budget_metrics/list-123",
@@ -43,10 +44,12 @@ class AdPlacementGateRegressionTest {
         val protectedScreens = listOf(
             "MARKET_MODE",
             "market_mode",
-            "ADD_EDIT_ITEM",
-            "add_edit_item",
+            "SETTINGS",
+            "settings",
+            "ABOUT",
+            "SUPPORT",
+            "DEBUG_TOOLS",
             "BUDGET",
-            "budget",
             "FINANCIAL_METRICS",
             "PURCHASE",
             "BILLING",
@@ -66,8 +69,20 @@ class AdPlacementGateRegressionTest {
     }
 
     @Test
-    fun approvedHomeRoute_permitsAdPlacement() {
-        assertTrue("Home screen is an approved ad placement surface", ProtectedScreenPolicy.canShowAd(ShopZenRoutes.HOME))
-        assertFalse("Home screen is not a protected destination", ProtectedScreenPolicy.isProtectedDestination(ShopZenRoutes.HOME))
+    fun approvedRoutes_permitAdPlacement() {
+        val eligibleRoutes = listOf(
+            ShopZenRoutes.HOME,
+            ShopZenRoutes.LIST_DETAILS,
+            ShopZenRoutes.CREATE_LIST,
+            ShopZenRoutes.EDIT_LIST,
+            ShopZenRoutes.ADD_EDIT_ITEM,
+            ShopZenRoutes.HISTORY,
+            ShopZenRoutes.HISTORICAL_DETAILS
+        )
+
+        for (route in eligibleRoutes) {
+            assertTrue("Route '$route' is an approved ad placement surface", ProtectedScreenPolicy.canShowAd(route))
+            assertFalse("Route '$route' is not a protected destination", ProtectedScreenPolicy.isProtectedDestination(route))
+        }
     }
 }

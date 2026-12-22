@@ -1,29 +1,32 @@
 package com.barakwebsoft.shopzen.core.ui.components
 
+import com.barakwebsoft.shopzen.core.monetization.AdVisibilityPolicy
 import com.barakwebsoft.shopzen.core.navigation.ShopZenRoutes
-import com.barakwebsoft.shopzen.core.policy.ProtectedScreenPolicy
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Verification test suite for SZ-052:
- * Validates that ads are strictly prohibited from appearing on protected screens
- * (Market Mode, Add/Edit Item, Budget screen, Purchase/Billing),
- * and only permitted on approved surfaces when consent is granted and Remove Ads is not active.
+ * Verification test suite for SafeAdPlacementContainer & AdVisibilityPolicy:
+ * Validates that ads are strictly prohibited on protected screens (Market Mode, Settings, About, Support,
+ * Budget screen, Purchase/Billing), and permitted on eligible surfaces (Home, List Details, New/Edit List,
+ * Add/Edit Item, History, Historical Details) when consent is granted, Remove Ads is not active,
+ * and soft keyboard policy does not suppress banner display.
  */
 class SafeAdPlacementContainerTest {
 
     private fun simulateContainer(
         route: String?,
         isAdsRemoved: Boolean = false,
-        canRequestAds: Boolean = true
+        canRequestAds: Boolean = true,
+        isKeyboardVisible: Boolean = false
     ): Boolean {
-        var adEmitted = false
-        if (!isAdsRemoved && canRequestAds && ProtectedScreenPolicy.canShowAd(route)) {
-            adEmitted = true
-        }
-        return adEmitted
+        return AdVisibilityPolicy.canShowBanner(
+            route = route,
+            isAdsRemoved = isAdsRemoved,
+            canRequestAds = canRequestAds,
+            isKeyboardVisible = isKeyboardVisible
+        )
     }
 
     @Test
@@ -36,14 +39,16 @@ class SafeAdPlacementContainerTest {
     }
 
     @Test
-    fun protectedScreen_addEditItem_neverRendersAd() {
-        val patternRoute = ShopZenRoutes.ADD_EDIT_ITEM
-        val newItemRoute = ShopZenRoutes.addEditItem("list-abc")
-        val editItemRoute = ShopZenRoutes.addEditItem("list-abc", "item-xyz")
-
-        assertFalse("Add/Edit Item pattern must never emit ad", simulateContainer(patternRoute))
-        assertFalse("New Item screen must never emit ad", simulateContainer(newItemRoute))
-        assertFalse("Edit Item screen must never emit ad", simulateContainer(editItemRoute))
+    fun protectedScreen_settingsAboutSupport_neverRendersAd() {
+        val protectedRoutes = listOf(
+            ShopZenRoutes.SETTINGS,
+            ShopZenRoutes.ABOUT,
+            ShopZenRoutes.SUPPORT,
+            ShopZenRoutes.DEBUG_TOOLS
+        )
+        for (route in protectedRoutes) {
+            assertFalse("Protected route '$route' must never emit ad", simulateContainer(route))
+        }
     }
 
     @Test
@@ -63,10 +68,38 @@ class SafeAdPlacementContainerTest {
     }
 
     @Test
-    fun approvedScreen_homeOverview_rendersAdWhenEligible() {
-        val homeRoute = ShopZenRoutes.HOME
-        val shouldEmit = simulateContainer(homeRoute, isAdsRemoved = false, canRequestAds = true)
-        assertTrue("Approved Home overview screen must permit ad placement", shouldEmit)
+    fun eligibleScreens_permitAdPlacementWhenKeyboardClosed() {
+        val eligibleRoutes = listOf(
+            ShopZenRoutes.HOME,
+            ShopZenRoutes.LIST_DETAILS,
+            ShopZenRoutes.listDetails("list-123"),
+            ShopZenRoutes.CREATE_LIST,
+            ShopZenRoutes.editList("list-123"),
+            ShopZenRoutes.ADD_EDIT_ITEM,
+            ShopZenRoutes.addEditItem("list-123", "item-456"),
+            ShopZenRoutes.HISTORY,
+            ShopZenRoutes.historicalDetails("history-123")
+        )
+
+        for (route in eligibleRoutes) {
+            val shouldEmit = simulateContainer(route, isAdsRemoved = false, canRequestAds = true, isKeyboardVisible = false)
+            assertTrue("Eligible route '$route' must permit ad placement", shouldEmit)
+        }
+    }
+
+    @Test
+    fun formScreens_suppressBannerWhenKeyboardIsOpen() {
+        val formRoutes = listOf(
+            ShopZenRoutes.CREATE_LIST,
+            ShopZenRoutes.editList("list-123"),
+            ShopZenRoutes.ADD_EDIT_ITEM,
+            ShopZenRoutes.addEditItem("list-123", "item-456")
+        )
+
+        for (route in formRoutes) {
+            val shouldEmit = simulateContainer(route, isAdsRemoved = false, canRequestAds = true, isKeyboardVisible = true)
+            assertFalse("Form route '$route' must suppress ad banner when keyboard is open", shouldEmit)
+        }
     }
 
     @Test
@@ -90,4 +123,3 @@ class SafeAdPlacementContainerTest {
         assertFalse("Empty route must never emit ad", simulateContainer(""))
     }
 }
-
